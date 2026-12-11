@@ -48,6 +48,10 @@
       --radius-pill: 9999px;
     }
 
+    [hidden] {
+      display: none !important;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -70,6 +74,156 @@
       font-variant-numeric: tabular-nums;
       text-align: right;
       white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       COMPONENTE DE MARCA (LOGO SVG + TALLER NORTE / COBROS)
+       ========================================================================== */
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      line-height: 1.2;
+    }
+
+    /* ==========================================================================
+       PANTALLA DE LOGIN (ESTADO INICIAL)
+       ========================================================================== */
+    .login-screen {
+      min-height: 100vh;
+      width: 100%;
+      background-color: var(--bg-app);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+    }
+
+    .login-brand {
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .login-heading {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+    }
+
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .form-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text-primary);
+      background-color: var(--bg-surface);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .form-input:focus {
+      border-color: var(--accent);
+    }
+
+    .login-error {
+      padding: 10px 12px;
+      background-color: var(--status-overdue-bg);
+      border: 1px solid #FECACA;
+      border-radius: var(--radius-md);
+      color: var(--status-overdue-text);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .login-submit {
+      width: 100%;
+      height: 40px;
+      margin-top: 4px;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .login-submit:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .demo-hint-box {
+      margin-top: 20px;
+      padding: 12px 14px;
+      background-color: var(--bg-app);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-align: center;
     }
 
     /* ==========================================================================
@@ -99,24 +253,8 @@
       height: var(--header-height);
       padding: 0 24px;
       display: flex;
-      flex-direction: column;
-      justify-content: center;
+      align-items: center;
       border-bottom: 1px solid var(--border-color);
-    }
-
-    .brand-title {
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-      line-height: 1.2;
-    }
-
-    .brand-subtitle {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      margin-top: 2px;
     }
 
     .nav-menu {
@@ -218,6 +356,12 @@
       color: var(--text-primary);
     }
 
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
     .user-profile {
       display: flex;
       flex-direction: column;
@@ -235,6 +379,26 @@
     .user-role {
       font-size: 12px;
       color: var(--text-secondary);
+    }
+
+    .logout-btn {
+      height: 34px;
+      padding: 0 12px;
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .logout-btn:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
     }
 
     /* Contenedor de Vistas */
@@ -734,6 +898,10 @@
         padding: 0 16px;
       }
 
+      .topbar-right {
+        gap: 10px;
+      }
+
       .content-area {
         padding: 20px 16px;
       }
@@ -752,15 +920,70 @@
 </head>
 <body>
 
-  <div class="app-shell">
+  <!-- ========================================================================
+       PANTALLA DE LOGIN (PRIMERA VISTA AL ABRIR EL ARCHIVO)
+       ======================================================================== -->
+  <section id="loginScreen" class="login-screen" aria-label="Acceso al sistema">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-lockup">
+          <svg class="brand-logo" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logotipo Taller Norte">
+            <rect width="36" height="36" rx="6" fill="#1E3A8A"></rect>
+            <text x="18" y="23.5" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="0.03em">TN</text>
+          </svg>
+          <div class="brand-text">
+            <div class="brand-title">Taller Norte</div>
+            <div class="brand-subtitle">Cobros</div>
+          </div>
+        </div>
+      </div>
+
+      <h1 class="login-heading">Ingresar</h1>
+
+      <form id="loginForm" class="login-form" novalidate>
+        <div class="form-field">
+          <label for="loginUser" class="form-label">Usuario</label>
+          <input type="text" id="loginUser" class="form-input" autocomplete="off" spellcheck="false" required />
+        </div>
+
+        <div class="form-field">
+          <label for="loginPass" class="form-label">Clave</label>
+          <input type="password" id="loginPass" class="form-input" autocomplete="off" required />
+        </div>
+
+        <div id="loginError" class="login-error" role="alert" hidden>
+          Usuario o clave incorrectos
+        </div>
+
+        <button type="submit" class="login-submit">Entrar</button>
+      </form>
+
+      <div class="demo-hint-box">
+        Para probar: usuario DEMO, clave DEMO
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       PANEL DE ADMINISTRACIÓN (OCULTO HASTA AUTENTICARSE)
+       ======================================================================== -->
+  <div id="appShell" class="app-shell" hidden>
     <!-- Overlay para navegación móvil -->
     <div id="sidebarOverlay" class="sidebar-overlay"></div>
 
     <!-- Barra Lateral Izquierda -->
     <aside id="sidebar" class="sidebar" aria-label="Navegación principal">
       <div class="brand">
-        <div class="brand-title">Taller Norte</div>
-        <div class="brand-subtitle">Cobros</div>
+        <div class="brand-lockup">
+          <svg class="brand-logo" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logotipo Taller Norte">
+            <rect width="36" height="36" rx="6" fill="#1E3A8A"></rect>
+            <text x="18" y="23.5" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="0.03em">TN</text>
+          </svg>
+          <div class="brand-text">
+            <div class="brand-title">Taller Norte</div>
+            <div class="brand-subtitle">Cobros</div>
+          </div>
+        </div>
       </div>
 
       <nav class="nav-menu" id="navMenu">
@@ -804,9 +1027,12 @@
           <h1 id="pageTitle" class="page-title">Inicio</h1>
         </div>
 
-        <div class="user-profile">
-          <span class="user-name">María Rivas</span>
-          <span class="user-role">Administradora</span>
+        <div class="topbar-right">
+          <div class="user-profile">
+            <span class="user-name">María Rivas</span>
+            <span class="user-role">Administradora</span>
+          </div>
+          <button type="button" id="logoutBtn" class="logout-btn">Salir</button>
         </div>
       </header>
 
@@ -837,8 +1063,8 @@
       /* ========================================================================
          DATOS HARDCODEADOS (100% CONSISTENTES ENTRE MÓDULOS)
          - 6 Clientes inventados (4 personas naturales, 2 empresas pequeñas)
-         - 13 Facturas en 2026 (estados: Borrador, Enviada, Pagada, Vencida)
-         - 8 Cobros en 2026 vinculados exactamente a las facturas Pagadas
+         - 12 Facturas en 2026 (TN-1042 a TN-1053; estados: Borrador, Enviada, Pagada, Vencida)
+         - 6 Cobros en 2026 vinculados exactamente a las facturas Pagadas
          ======================================================================== */
       const CLIENTES = [
         { id: "c1", nombre: "Carlos Mendoza", telefono: "0414-3829104" },
@@ -847,6 +1073,32 @@
         { id: "c4", nombre: "Distribuidora El Faro S.R.L.", telefono: "0424-8831205" },
         { id: "c5", nombre: "Javier Briceño", telefono: "0414-5094718" },
         { id: "c6", nombre: "Mariana Quintero", telefono: "0424-2948160" }
+      ];
+
+      // Ordenadas de la más reciente a la más antigua (TN-1042 en adelante)
+      const FACTURAS = [
+        { numero: "TN-1053", clienteId: "c2", concepto: "Mantenimiento preventivo flota (3 unidades)", emision: "09/12/2026", vencimiento: "24/12/2026", monto: 1480.00, estado: "Enviada" },
+        { numero: "TN-1052", clienteId: "c1", concepto: "Cambio de kit de tiempo y bomba de agua", emision: "08/12/2026", vencimiento: "23/12/2026", monto: 620.00, estado: "Borrador" },
+        { numero: "TN-1051", clienteId: "c4", concepto: "Reparación sistema de frenos camión NPR", emision: "04/12/2026", vencimiento: "11/12/2026", monto: 1250.00, estado: "Pagada" },
+        { numero: "TN-1050", clienteId: "c3", concepto: "Diagnóstico electrónico y cambio de bujías", emision: "02/12/2026", vencimiento: "09/12/2026", monto: 340.00, estado: "Pagada" },
+        { numero: "TN-1049", clienteId: "c5", concepto: "Reemplazo de amortiguadores delanteros", emision: "24/11/2026", vencimiento: "04/12/2026", monto: 510.00, estado: "Vencida" },
+        { numero: "TN-1048", clienteId: "c6", concepto: "Servicio de aceite sintético y filtros", emision: "20/11/2026", vencimiento: "05/12/2026", monto: 185.00, estado: "Enviada" },
+        { numero: "TN-1047", clienteId: "c2", concepto: "Ajuste de tren delantero y alineación", emision: "14/11/2026", vencimiento: "28/11/2026", monto: 960.00, estado: "Vencida" },
+        { numero: "TN-1046", clienteId: "c1", concepto: "Rectificación de discos y pastillas", emision: "10/11/2026", vencimiento: "17/11/2026", monto: 290.00, estado: "Pagada" },
+        { numero: "TN-1045", clienteId: "c4", concepto: "Cambio de embrague y collarín hidráulico", emision: "03/11/2026", vencimiento: "18/11/2026", monto: 840.00, estado: "Enviada" },
+        { numero: "TN-1044", clienteId: "c6", concepto: "Reparación de alternador y batería", emision: "26/10/2026", vencimiento: "02/11/2026", monto: 410.00, estado: "Pagada" },
+        { numero: "TN-1043", clienteId: "c2", concepto: "Servicio mayor motor diésel unidad 04", emision: "18/10/2026", vencimiento: "25/10/2026", monto: 1620.00, estado: "Pagada" },
+        { numero: "TN-1042", clienteId: "c3", concepto: "Limpieza de inyectores por ultrasonido", emision: "09/10/2026", vencimiento: "16/10/2026", monto: 215.00, estado: "Pagada" }
+      ];
+
+      // Cobros recibidos correspondientes exactamente a cada factura "Pagada"
+      const COBROS = [
+        { fecha: "06/12/2026", factura: "TN-1051", clienteId: "c4", medio: "Transferencia", monto: 1250.00 },
+        { fecha: "03/12/2026", factura: "TN-1050", clienteId: "c3", medio: "Efectivo", monto: 340.00 },
+        { fecha: "15/11/2026", factura: "TN-1046", clienteId: "c1", medio: "Transferencia", monto: 290.00 },
+        { fecha: "30/10/2026", factura: "TN-1044", clienteId: "c6", medio: "Transferencia", monto: 410.00 },
+        { fecha: "22/10/2026", factura: "TN-1043", clienteId: "c2", medio: "Transferencia", monto: 1620.00 },
+        { fecha: "12/10/2026", factura: "TN-1042", clienteId: "c3", medio: "Efectivo", monto: 215.00 }
       ];
 
       // Ordenadas de la más reciente a la más antigua
@@ -1409,8 +1661,60 @@
         });
       });
 
-      // Inicialización en la vista Inicio
-      navigateTo("inicio");
+      /* ========================================================================
+         CONTROL DE ACCESO (LOGIN / LOGOUT SIN PERSISTENCIA)
+         ======================================================================== */
+      const loginScreen = document.getElementById("loginScreen");
+      const appShell = document.getElementById("appShell");
+      const loginForm = document.getElementById("loginForm");
+      const loginUser = document.getElementById("loginUser");
+      const loginPass = document.getElementById("loginPass");
+      const loginError = document.getElementById("loginError");
+      const logoutBtn = document.getElementById("logoutBtn");
+
+      function showLoginScreen() {
+        closeModal();
+        closeMobileMenu();
+        loginForm.reset();
+        loginError.hidden = true;
+        appShell.hidden = true;
+        loginScreen.hidden = false;
+        loginUser.focus();
+      }
+
+      function enterPanel() {
+        loginError.hidden = true;
+        loginScreen.hidden = true;
+        appShell.hidden = false;
+        state.invoiceSearch = "";
+        state.invoiceStatusFilter = "Todas";
+        navigateTo("inicio");
+      }
+
+      loginForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const userVal = loginUser.value;
+        const passVal = loginPass.value;
+
+        if (userVal === "DEMO" && passVal === "DEMO") {
+          enterPanel();
+        } else {
+          loginError.hidden = false;
+        }
+      });
+
+      loginUser.addEventListener("input", () => {
+        if (!loginError.hidden) loginError.hidden = true;
+      });
+
+      loginPass.addEventListener("input", () => {
+        if (!loginError.hidden) loginError.hidden = true;
+      });
+
+      logoutBtn.addEventListener("click", showLoginScreen);
+
+      // Estado inicial al abrir o recargar: mostrar siempre el login
+      loginUser.focus();
     })();
   </script>
 </body>
