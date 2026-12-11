@@ -133,11 +133,49 @@
       background-color: var(--bg-surface);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-lg);
-      padding: 36px 32px;
+      padding: 28px 32px 36px;
+    }
+
+    .login-top-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 16px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--bg-app);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 4px 9px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .lang-btn.active {
+      background-color: var(--accent);
+      color: #FFFFFF;
     }
 
     .login-brand {
-      margin-bottom: 28px;
+      margin-bottom: 24px;
       padding-bottom: 20px;
       border-bottom: 1px solid var(--border-color);
     }
@@ -925,6 +963,13 @@
        ======================================================================== -->
   <section id="loginScreen" class="login-screen" aria-label="Acceso al sistema">
     <div class="login-card">
+      <div class="login-top-bar">
+        <div class="lang-switch" role="group" aria-label="Idioma / Language">
+          <button type="button" class="lang-btn active" data-lang="es">ES</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+
       <div class="login-brand">
         <div class="brand-lockup">
           <svg class="brand-logo" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logotipo Taller Norte">
@@ -933,21 +978,21 @@
           </svg>
           <div class="brand-text">
             <div class="brand-title">Taller Norte</div>
-            <div class="brand-subtitle">Cobros</div>
+            <div class="brand-subtitle" data-i18n="brandSubtitle">Cobros</div>
           </div>
         </div>
       </div>
 
-      <h1 class="login-heading">Ingresar</h1>
+      <h1 id="loginHeading" class="login-heading">Ingresar</h1>
 
       <form id="loginForm" class="login-form" novalidate>
         <div class="form-field">
-          <label for="loginUser" class="form-label">Usuario</label>
+          <label id="loginUserLabel" for="loginUser" class="form-label">Usuario</label>
           <input type="text" id="loginUser" class="form-input" autocomplete="off" spellcheck="false" required />
         </div>
 
         <div class="form-field">
-          <label for="loginPass" class="form-label">Clave</label>
+          <label id="loginPassLabel" for="loginPass" class="form-label">Clave</label>
           <input type="password" id="loginPass" class="form-input" autocomplete="off" required />
         </div>
 
@@ -955,10 +1000,10 @@
           Usuario o clave incorrectos
         </div>
 
-        <button type="submit" class="login-submit">Entrar</button>
+        <button type="submit" id="loginSubmitBtn" class="login-submit">Entrar</button>
       </form>
 
-      <div class="demo-hint-box">
+      <div id="demoHintBox" class="demo-hint-box">
         Para probar: usuario DEMO, clave DEMO
       </div>
     </div>
@@ -981,7 +1026,7 @@
           </svg>
           <div class="brand-text">
             <div class="brand-title">Taller Norte</div>
-            <div class="brand-subtitle">Cobros</div>
+            <div class="brand-subtitle" data-i18n="brandSubtitle">Cobros</div>
           </div>
         </div>
       </div>
@@ -989,26 +1034,26 @@
       <nav class="nav-menu" id="navMenu">
         <button type="button" class="nav-item active" data-view="inicio">
           <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
-          <span>Inicio</span>
+          <span id="navInicioLabel">Inicio</span>
         </button>
 
         <button type="button" class="nav-item" data-view="facturas">
           <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-          <span>Facturas</span>
+          <span id="navFacturasLabel">Facturas</span>
         </button>
 
         <button type="button" class="nav-item" data-view="clientes">
           <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-          <span>Clientes</span>
+          <span id="navClientesLabel">Clientes</span>
         </button>
 
         <button type="button" class="nav-item" data-view="cobros">
           <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
-          <span>Cobros</span>
+          <span id="navCobrosLabel">Cobros</span>
         </button>
       </nav>
 
-      <div class="sidebar-footer">
+      <div id="sidebarFooter" class="sidebar-footer">
         Ejercicio fiscal 2026
       </div>
     </aside>
@@ -1030,8 +1075,14 @@
         <div class="topbar-right">
           <div class="user-profile">
             <span class="user-name">María Rivas</span>
-            <span class="user-role">Administradora</span>
+            <span id="userRoleLabel" class="user-role">Administradora</span>
           </div>
+
+          <div class="lang-switch" role="group" aria-label="Idioma / Language">
+            <button type="button" class="lang-btn active" data-lang="es">ES</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          </div>
+
           <button type="button" id="logoutBtn" class="logout-btn">Salir</button>
         </div>
       </header>
@@ -1061,81 +1112,337 @@
       "use strict";
 
       /* ========================================================================
+         DICCIONARIO DE TRADUCCIONES (ESPAÑOL / INGLÉS)
+         ======================================================================== */
+      const I18N = {
+        es: {
+          docTitle: "Taller Norte — Cobros",
+          brandSubtitle: "Cobros",
+          loginHeading: "Ingresar",
+          userLabel: "Usuario",
+          passLabel: "Clave",
+          loginError: "Usuario o clave incorrectos",
+          loginSubmit: "Entrar",
+          demoHint: "Para probar: usuario DEMO, clave DEMO",
+          nav: {
+            inicio: "Inicio",
+            facturas: "Facturas",
+            clientes: "Clientes",
+            cobros: "Cobros"
+          },
+          fiscalYear: "Ejercicio fiscal 2026",
+          userRole: "Administradora",
+          logout: "Salir",
+          kpi: {
+            outstanding: "Por cobrar",
+            outstandingSub: "Enviadas y vencidas",
+            overdue: "Vencido",
+            overdueSub: "Requiere seguimiento",
+            collectedMonth: "Cobrado este mes",
+            collectedMonthSub: "Diciembre 2026",
+            openInvoices: "Facturas abiertas",
+            openInvoicesSub: "Pendientes de cierre"
+          },
+          recentInvoices: "Facturas recientes",
+          recentInvoicesMeta: "Últimos 8 documentos registrados",
+          cols: {
+            number: "Número",
+            customer: "Cliente",
+            concept: "Concepto",
+            issueDate: "Emisión",
+            dueDate: "Vencimiento",
+            amount: "Monto",
+            status: "Estado",
+            phone: "Teléfono",
+            issuedCount: "Facturas emitidas",
+            pendingBalance: "Saldo pendiente",
+            date: "Fecha",
+            invoice: "Factura",
+            method: "Medio"
+          },
+          status: {
+            Todas: "Todas",
+            Borrador: "Borrador",
+            Enviada: "Enviada",
+            Pagada: "Pagada",
+            Vencida: "Vencida"
+          },
+          method: {
+            Transferencia: "Transferencia",
+            Efectivo: "Efectivo"
+          },
+          searchPlaceholder: "Buscar por número, cliente o concepto...",
+          newInvoice: "Nueva factura",
+          emptyInvoices: "No se encontraron facturas con los criterios seleccionados.",
+          showingZero: "0 facturas mostradas",
+          totalLabel: "Total:",
+          showingCount: (shown, total) => `Mostrando ${shown} de ${total} facturas`,
+          listedTotal: "Total listado:",
+          customersTitle: "Directorio de clientes",
+          customersMeta: (count) => `${count} clientes activos`,
+          customersFooterLeft: "Cartera activa de Taller Norte",
+          customersFooterRight: "Saldo pendiente total:",
+          paymentsTitle: "Pagos recibidos",
+          paymentsMeta: "Historial de ingresos 2026",
+          paymentsFooterLeft: (count) => `${count} cobros registrados`,
+          paymentsFooterRight: "Total recaudado:",
+          demoModalTitle: "Nueva factura",
+          demoModalBody: "Modo demostración: En esta versión de portafolio no se guardan nuevos registros ni se modifica la base de datos.",
+          modalGotIt: "Entendido",
+          modalClose: "Cerrar",
+          detailModalTitle: "Detalle de factura",
+          detailService: "Servicio",
+          detailTotalAmount: "Monto total",
+          rowTitleDetail: "Clic para ver detalle",
+          rowTitlePayment: "Clic para ver factura asociada"
+        },
+        en: {
+          docTitle: "Taller Norte — Billing",
+          brandSubtitle: "Billing",
+          loginHeading: "Sign in",
+          userLabel: "Username",
+          passLabel: "Password",
+          loginError: "Wrong username or password",
+          loginSubmit: "Sign in",
+          demoHint: "To try it: username DEMO, password DEMO",
+          nav: {
+            inicio: "Home",
+            facturas: "Invoices",
+            clientes: "Customers",
+            cobros: "Payments"
+          },
+          fiscalYear: "Fiscal year 2026",
+          userRole: "Administrator",
+          logout: "Sign out",
+          kpi: {
+            outstanding: "Outstanding",
+            outstandingSub: "Sent and overdue",
+            overdue: "Overdue",
+            overdueSub: "Requires follow-up",
+            collectedMonth: "Collected this month",
+            collectedMonthSub: "December 2026",
+            openInvoices: "Open invoices",
+            openInvoicesSub: "Pending closure"
+          },
+          recentInvoices: "Recent invoices",
+          recentInvoicesMeta: "Last 8 recorded documents",
+          cols: {
+            number: "Number",
+            customer: "Customer",
+            concept: "Description",
+            issueDate: "Issue date",
+            dueDate: "Due date",
+            amount: "Amount",
+            status: "Status",
+            phone: "Phone",
+            issuedCount: "Issued invoices",
+            pendingBalance: "Pending balance",
+            date: "Date",
+            invoice: "Invoice",
+            method: "Method"
+          },
+          status: {
+            Todas: "All",
+            Borrador: "Draft",
+            Enviada: "Sent",
+            Pagada: "Paid",
+            Vencida: "Overdue"
+          },
+          method: {
+            Transferencia: "Transfer",
+            Efectivo: "Cash"
+          },
+          searchPlaceholder: "Search by number, customer, or description...",
+          newInvoice: "New invoice",
+          emptyInvoices: "No invoices found matching the selected criteria.",
+          showingZero: "0 invoices shown",
+          totalLabel: "Total:",
+          showingCount: (shown, total) => `Showing ${shown} of ${total} invoices`,
+          listedTotal: "Listed total:",
+          customersTitle: "Customer directory",
+          customersMeta: (count) => `${count} active customers`,
+          customersFooterLeft: "Active portfolio of Taller Norte",
+          customersFooterRight: "Total pending balance:",
+          paymentsTitle: "Received payments",
+          paymentsMeta: "2026 income history",
+          paymentsFooterLeft: (count) => `${count} recorded payments`,
+          paymentsFooterRight: "Total collected:",
+          demoModalTitle: "New invoice",
+          demoModalBody: "Demo mode: Saving new records or modifying the database is disabled in this portfolio version.",
+          modalGotIt: "Got it",
+          modalClose: "Close",
+          detailModalTitle: "Invoice details",
+          detailService: "Service",
+          detailTotalAmount: "Total amount",
+          rowTitleDetail: "Click to view details",
+          rowTitlePayment: "Click to view linked invoice"
+        }
+      };
+
+      /* ========================================================================
          DATOS HARDCODEADOS (100% CONSISTENTES ENTRE MÓDULOS)
          - 6 Clientes inventados (4 personas naturales, 2 empresas pequeñas)
-         - 12 Facturas en 2026 (TN-1042 a TN-1053; estados: Borrador, Enviada, Pagada, Vencida)
+         - 12 Facturas en 2026 (TN-1036 a TN-1047; conceptos bilingües)
          - 6 Cobros en 2026 vinculados exactamente a las facturas Pagadas
          ======================================================================== */
       const CLIENTES = [
         { id: "c1", nombre: "Carlos Mendoza", telefono: "0414-3829104" },
-        { id: "c2", nombre: "Transporte Los Andes C.A.", telefono: "0424-6190482" },
-        { id: "c3", nombre: "Elena Villalobos", telefono: "0414-7502391" },
-        { id: "c4", nombre: "Distribuidora El Faro S.R.L.", telefono: "0424-8831205" },
-        { id: "c5", nombre: "Javier Briceño", telefono: "0414-5094718" },
-        { id: "c6", nombre: "Mariana Quintero", telefono: "0424-2948160" }
+        { id: "c2", nombre: "Distribuidora Los Andes C.A.", telefono: "0424-6194820" },
+        { id: "c3", nombre: "Elena Villalobos", telefono: "0414-7053318" },
+        { id: "c4", nombre: "Transporte El Ávila S.R.L.", telefono: "0424-9120475" },
+        { id: "c5", nombre: "Javier Morales", telefono: "0414-5482290" },
+        { id: "c6", nombre: "Inversiones Cerro Verde C.A.", telefono: "0424-8301962" }
       ];
 
-      // Ordenadas de la más reciente a la más antigua (TN-1042 en adelante)
+      // Ordenadas de la más reciente a la más antigua (TN-1047 down to TN-1036)
       const FACTURAS = [
-        { numero: "TN-1053", clienteId: "c2", concepto: "Mantenimiento preventivo flota (3 unidades)", emision: "09/12/2026", vencimiento: "24/12/2026", monto: 1480.00, estado: "Enviada" },
-        { numero: "TN-1052", clienteId: "c1", concepto: "Cambio de kit de tiempo y bomba de agua", emision: "08/12/2026", vencimiento: "23/12/2026", monto: 620.00, estado: "Borrador" },
-        { numero: "TN-1051", clienteId: "c4", concepto: "Reparación sistema de frenos camión NPR", emision: "04/12/2026", vencimiento: "11/12/2026", monto: 1250.00, estado: "Pagada" },
-        { numero: "TN-1050", clienteId: "c3", concepto: "Diagnóstico electrónico y cambio de bujías", emision: "02/12/2026", vencimiento: "09/12/2026", monto: 340.00, estado: "Pagada" },
-        { numero: "TN-1049", clienteId: "c5", concepto: "Reemplazo de amortiguadores delanteros", emision: "24/11/2026", vencimiento: "04/12/2026", monto: 510.00, estado: "Vencida" },
-        { numero: "TN-1048", clienteId: "c6", concepto: "Servicio de aceite sintético y filtros", emision: "20/11/2026", vencimiento: "05/12/2026", monto: 185.00, estado: "Enviada" },
-        { numero: "TN-1047", clienteId: "c2", concepto: "Ajuste de tren delantero y alineación", emision: "14/11/2026", vencimiento: "28/11/2026", monto: 960.00, estado: "Vencida" },
-        { numero: "TN-1046", clienteId: "c1", concepto: "Rectificación de discos y pastillas", emision: "10/11/2026", vencimiento: "17/11/2026", monto: 290.00, estado: "Pagada" },
-        { numero: "TN-1045", clienteId: "c4", concepto: "Cambio de embrague y collarín hidráulico", emision: "03/11/2026", vencimiento: "18/11/2026", monto: 840.00, estado: "Enviada" },
-        { numero: "TN-1044", clienteId: "c6", concepto: "Reparación de alternador y batería", emision: "26/10/2026", vencimiento: "02/11/2026", monto: 410.00, estado: "Pagada" },
-        { numero: "TN-1043", clienteId: "c2", concepto: "Servicio mayor motor diésel unidad 04", emision: "18/10/2026", vencimiento: "25/10/2026", monto: 1620.00, estado: "Pagada" },
-        { numero: "TN-1042", clienteId: "c3", concepto: "Limpieza de inyectores por ultrasonido", emision: "09/10/2026", vencimiento: "16/10/2026", monto: 215.00, estado: "Pagada" }
+        {
+          numero: "TN-1047",
+          clienteId: "c2",
+          conceptEs: "Mantenimiento preventivo flota (3 unidades)",
+          conceptEn: "Preventive fleet maintenance (3 units)",
+          emision: "09/12/2026",
+          vencimiento: "24/12/2026",
+          monto: 1480.00,
+          estado: "Enviada"
+        },
+        {
+          numero: "TN-1046",
+          clienteId: "c1",
+          conceptEs: "Cambio de kit de tiempo y bomba de agua",
+          conceptEn: "Timing belt kit and water pump replacement",
+          emision: "08/12/2026",
+          vencimiento: "23/12/2026",
+          monto: 620.00,
+          estado: "Borrador"
+        },
+        {
+          numero: "TN-1045",
+          clienteId: "c4",
+          conceptEs: "Reparación sistema de frenos camión NPR",
+          conceptEn: "NPR truck brake system repair",
+          emision: "04/12/2026",
+          vencimiento: "11/12/2026",
+          monto: 1250.00,
+          estado: "Pagada"
+        },
+        {
+          numero: "TN-1044",
+          clienteId: "c3",
+          conceptEs: "Diagnóstico electrónico y cambio de bujías",
+          conceptEn: "Electronic diagnostics and spark plug replacement",
+          emision: "02/12/2026",
+          vencimiento: "09/12/2026",
+          monto: 340.00,
+          estado: "Pagada"
+        },
+        {
+          numero: "TN-1043",
+          clienteId: "c5",
+          conceptEs: "Reemplazo de amortiguadores delanteros",
+          conceptEn: "Front shock absorbers replacement",
+          emision: "24/11/2026",
+          vencimiento: "04/12/2026",
+          monto: 510.00,
+          estado: "Vencida"
+        },
+        {
+          numero: "TN-1042",
+          clienteId: "c6",
+          conceptEs: "Servicio de aceite sintético y filtros",
+          conceptEn: "Synthetic oil and filter service",
+          emision: "20/11/2026",
+          vencimiento: "05/12/2026",
+          monto: 185.00,
+          estado: "Enviada"
+        },
+        {
+          numero: "TN-1041",
+          clienteId: "c2",
+          conceptEs: "Ajuste de tren delantero y alineación",
+          conceptEn: "Front suspension adjustment and alignment",
+          emision: "14/11/2026",
+          vencimiento: "28/11/2026",
+          monto: 960.00,
+          estado: "Vencida"
+        },
+        {
+          numero: "TN-1040",
+          clienteId: "c1",
+          conceptEs: "Rectificación de discos y pastillas",
+          conceptEn: "Brake rotor resurfacing and pad replacement",
+          emision: "10/11/2026",
+          vencimiento: "17/11/2026",
+          monto: 290.00,
+          estado: "Pagada"
+        },
+        {
+          numero: "TN-1039",
+          clienteId: "c4",
+          conceptEs: "Cambio de embrague y collarín hidráulico",
+          conceptEn: "Clutch kit and hydraulic release bearing replacement",
+          emision: "03/11/2026",
+          vencimiento: "18/11/2026",
+          monto: 840.00,
+          estado: "Enviada"
+        },
+        {
+          numero: "TN-1038",
+          clienteId: "c6",
+          conceptEs: "Reparación de alternador y batería",
+          conceptEn: "Alternator overhaul and battery replacement",
+          emision: "26/10/2026",
+          vencimiento: "02/11/2026",
+          monto: 410.00,
+          estado: "Pagada"
+        },
+        {
+          numero: "TN-1037",
+          clienteId: "c2",
+          conceptEs: "Servicio mayor motor diésel unidad 04",
+          conceptEn: "Major diesel engine service unit 04",
+          emision: "18/10/2026",
+          vencimiento: "25/10/2026",
+          monto: 1620.00,
+          estado: "Pagada"
+        },
+        {
+          numero: "TN-1036",
+          clienteId: "c3",
+          conceptEs: "Limpieza de inyectores por ultrasonido",
+          conceptEn: "Ultrasonic fuel injector cleaning",
+          emision: "09/10/2026",
+          vencimiento: "16/10/2026",
+          monto: 215.00,
+          estado: "Pagada"
+        }
       ];
 
       // Cobros recibidos correspondientes exactamente a cada factura "Pagada"
       const COBROS = [
-        { fecha: "06/12/2026", factura: "TN-1051", clienteId: "c4", medio: "Transferencia", monto: 1250.00 },
-        { fecha: "03/12/2026", factura: "TN-1050", clienteId: "c3", medio: "Efectivo", monto: 340.00 },
-        { fecha: "15/11/2026", factura: "TN-1046", clienteId: "c1", medio: "Transferencia", monto: 290.00 },
-        { fecha: "30/10/2026", factura: "TN-1044", clienteId: "c6", medio: "Transferencia", monto: 410.00 },
-        { fecha: "22/10/2026", factura: "TN-1043", clienteId: "c2", medio: "Transferencia", monto: 1620.00 },
-        { fecha: "12/10/2026", factura: "TN-1042", clienteId: "c3", medio: "Efectivo", monto: 215.00 }
-      ];
-
-      // Ordenadas de la más reciente a la más antigua
-      const FACTURAS = [
-        { numero: "TN-1048", clienteId: "c2", concepto: "Mantenimiento preventivo flota (3 unidades)", emision: "09/12/2026", vencimiento: "24/12/2026", monto: 1480.00, estado: "Enviada" },
-        { numero: "TN-1047", clienteId: "c1", concepto: "Cambio de kit de tiempo y bomba de agua", emision: "08/12/2026", vencimiento: "23/12/2026", monto: 620.00, estado: "Borrador" },
-        { numero: "TN-1046", clienteId: "c4", concepto: "Reparación sistema de frenos camión NPR", emision: "04/12/2026", vencimiento: "11/12/2026", monto: 1250.00, estado: "Pagada" },
-        { numero: "TN-1045", clienteId: "c3", concepto: "Diagnóstico electrónico y cambio de bujías", emision: "02/12/2026", vencimiento: "09/12/2026", monto: 340.00, estado: "Pagada" },
-        { numero: "TN-1044", clienteId: "c5", concepto: "Reemplazo de amortiguadores delanteros", emision: "24/11/2026", vencimiento: "04/12/2026", monto: 510.00, estado: "Vencida" },
-        { numero: "TN-1043", clienteId: "c6", concepto: "Servicio de aceite sintético y filtros", emision: "20/11/2026", vencimiento: "05/12/2026", monto: 185.00, estado: "Enviada" },
-        { numero: "TN-1042", clienteId: "c2", concepto: "Ajuste de tren delantero y alineación", emision: "14/11/2026", vencimiento: "28/11/2026", monto: 960.00, estado: "Vencida" },
-        { numero: "TN-1041", clienteId: "c1", concepto: "Rectificación de discos y pastillas", emision: "10/11/2026", vencimiento: "17/11/2026", monto: 290.00, estado: "Pagada" },
-        { numero: "TN-1040", clienteId: "c4", concepto: "Cambio de embrague y collarín hidráulico", emision: "03/11/2026", vencimiento: "18/11/2026", monto: 840.00, estado: "Enviada" },
-        { numero: "TN-1039", clienteId: "c6", concepto: "Reparación de alternador y batería", emision: "26/10/2026", vencimiento: "02/11/2026", monto: 410.00, estado: "Pagada" },
-        { numero: "TN-1038", clienteId: "c2", concepto: "Servicio mayor motor diésel unidad 04", emision: "18/10/2026", vencimiento: "25/10/2026", monto: 1620.00, estado: "Pagada" },
-        { numero: "TN-1037", clienteId: "c3", concepto: "Limpieza de inyectores por ultrasonido", emision: "09/10/2026", vencimiento: "16/10/2026", monto: 215.00, estado: "Pagada" },
-        { numero: "TN-1036", clienteId: "c5", concepto: "Revisión general pre-viaje", emision: "01/10/2026", vencimiento: "10/10/2026", monto: 160.00, estado: "Borrador" }
-      ];
-
-      // Cobros recibidos correspondientes a cada factura "Pagada"
-      const COBROS = [
-        { fecha: "06/12/2026", factura: "TN-1046", clienteId: "c4", medio: "Transferencia", monto: 1250.00 },
-        { fecha: "03/12/2026", factura: "TN-1045", clienteId: "c3", medio: "Efectivo", monto: 340.00 },
-        { fecha: "15/11/2026", factura: "TN-1041", clienteId: "c1", medio: "Transferencia", monto: 290.00 },
-        { fecha: "30/10/2026", factura: "TN-1039", clienteId: "c6", medio: "Transferencia", monto: 410.00 },
-        { fecha: "22/10/2026", factura: "TN-1038", clienteId: "c2", medio: "Transferencia", monto: 1620.00 },
-        { fecha: "12/10/2026", factura: "TN-1037", clienteId: "c3", medio: "Efectivo", monto: 215.00 }
+        { fecha: "06/12/2026", factura: "TN-1045", clienteId: "c4", medio: "Transferencia", monto: 1250.00 },
+        { fecha: "03/12/2026", factura: "TN-1044", clienteId: "c3", medio: "Efectivo", monto: 340.00 },
+        { fecha: "15/11/2026", factura: "TN-1040", clienteId: "c1", medio: "Transferencia", monto: 290.00 },
+        { fecha: "30/10/2026", factura: "TN-1038", clienteId: "c6", medio: "Transferencia", monto: 410.00 },
+        { fecha: "22/10/2026", factura: "TN-1037", clienteId: "c2", medio: "Transferencia", monto: 1620.00 },
+        { fecha: "12/10/2026", factura: "TN-1036", clienteId: "c3", medio: "Efectivo", monto: 215.00 }
       ];
 
       /* ========================================================================
-         ESTADO DE LA APLICACIÓN
+         ESTADO DE LA APLICACIÓN (SIEMPRE INICIA EN ESPAÑOL AL CARGAR)
          ======================================================================== */
       const state = {
+        lang: "es",
+        isAuthenticated: false,
         currentView: "inicio",
         invoiceSearch: "",
-        invoiceStatusFilter: "Todas"
+        invoiceStatusFilter: "Todas",
+        activeModal: null // { type: 'demo' } | { type: 'invoice', numero: 'TN-1047' }
       };
+
+      function t() {
+        return I18N[state.lang];
+      }
 
       /* ========================================================================
          UTILIDADES DE FORMATO Y CÁLCULO
@@ -1149,7 +1456,19 @@
 
       function getClientName(clienteId) {
         const client = CLIENTES.find((c) => c.id === clienteId);
-        return client ? client.nombre : "Cliente desconocido";
+        return client ? client.nombre : "—";
+      }
+
+      function getInvoiceConcept(inv) {
+        return state.lang === "en" ? inv.conceptEn : inv.conceptEs;
+      }
+
+      function getStatusLabel(estado) {
+        return t().status[estado] || estado;
+      }
+
+      function getMethodLabel(medio) {
+        return t().method[medio] || medio;
       }
 
       function getStatusBadgeClass(estado) {
@@ -1200,7 +1519,6 @@
 
       function computeClientStats(clienteId) {
         const clientInvoices = FACTURAS.filter((f) => f.clienteId === clienteId);
-        // Saldo pendiente = facturas Enviadas + Vencidas del cliente
         const saldoPendiente = clientInvoices
           .filter((f) => f.estado === "Enviada" || f.estado === "Vencida")
           .reduce((acc, f) => acc + f.monto, 0);
@@ -1220,7 +1538,7 @@
       const modalCloseBtn = document.getElementById("modalCloseBtn");
       const modalActionBtn = document.getElementById("modalActionBtn");
 
-      function openModal(title, htmlContent, actionLabel = "Entendido") {
+      function openModal(title, htmlContent, actionLabel) {
         modalTitle.textContent = title;
         modalBody.innerHTML = htmlContent;
         modalActionBtn.textContent = actionLabel;
@@ -1228,6 +1546,7 @@
       }
 
       function closeModal() {
+        state.activeModal = null;
         modalBackdrop.classList.remove("open");
       }
 
@@ -1244,10 +1563,12 @@
       });
 
       function showDemoNotice() {
+        state.activeModal = { type: "demo" };
+        const tr = t();
         openModal(
-          "Nueva factura",
-          "<p>Modo demostración: En esta versión de portafolio no se guardan nuevos registros ni se modifica la base de datos.</p>",
-          "Entendido"
+          tr.demoModalTitle,
+          `<p>${escapeHtml(tr.demoModalBody)}</p>`,
+          tr.modalGotIt
         );
       }
 
@@ -1255,39 +1576,42 @@
         const inv = FACTURAS.find((f) => f.numero === numero);
         if (!inv) return;
 
+        state.activeModal = { type: "invoice", numero };
+        const tr = t();
+
         const html = `
           <div class="detail-grid">
             <div class="detail-row">
-              <span class="detail-label">Número</span>
+              <span class="detail-label">${escapeHtml(tr.cols.number)}</span>
               <span class="detail-val cell-code">${escapeHtml(inv.numero)}</span>
             </div>
             <div class="detail-row">
-              <span class="detail-label">Cliente</span>
+              <span class="detail-label">${escapeHtml(tr.cols.customer)}</span>
               <span class="detail-val">${escapeHtml(getClientName(inv.clienteId))}</span>
             </div>
             <div class="detail-row">
-              <span class="detail-label">Servicio</span>
-              <span class="detail-val">${escapeHtml(inv.concepto)}</span>
+              <span class="detail-label">${escapeHtml(tr.detailService)}</span>
+              <span class="detail-val">${escapeHtml(getInvoiceConcept(inv))}</span>
             </div>
             <div class="detail-row">
-              <span class="detail-label">Emisión</span>
+              <span class="detail-label">${escapeHtml(tr.cols.issueDate)}</span>
               <span class="detail-val">${escapeHtml(inv.emision)}</span>
             </div>
             <div class="detail-row">
-              <span class="detail-label">Vencimiento</span>
+              <span class="detail-label">${escapeHtml(tr.cols.dueDate)}</span>
               <span class="detail-val">${escapeHtml(inv.vencimiento)}</span>
             </div>
             <div class="detail-row">
-              <span class="detail-label">Estado</span>
-              <span class="detail-val"><span class="badge ${getStatusBadgeClass(inv.estado)}">${escapeHtml(inv.estado)}</span></span>
+              <span class="detail-label">${escapeHtml(tr.cols.status)}</span>
+              <span class="detail-val"><span class="badge ${getStatusBadgeClass(inv.estado)}">${escapeHtml(getStatusLabel(inv.estado))}</span></span>
             </div>
             <div class="detail-row">
-              <span class="detail-label">Monto total</span>
+              <span class="detail-label">${escapeHtml(tr.detailTotalAmount)}</span>
               <span class="detail-val" style="font-weight:700; font-variant-numeric: tabular-nums;">${formatCurrency(inv.monto)}</span>
             </div>
           </div>
         `;
-        openModal("Detalle de factura", html, "Cerrar");
+        openModal(tr.detailModalTitle, html, tr.modalClose);
       }
 
       /* ========================================================================
@@ -1296,64 +1620,65 @@
       const appContent = document.getElementById("appContent");
       const pageTitle = document.getElementById("pageTitle");
 
-      // 1. VISTA INICIO
+      // 1. VISTA INICIO / HOME
       function renderInicio() {
+        const tr = t();
         const kpis = computeKPIs();
         const recientes = FACTURAS.slice(0, 8);
 
         const rowsHtml = recientes.map((inv) => `
-          <tr class="clickable-row" data-invoice="${escapeHtml(inv.numero)}" title="Clic para ver detalle">
+          <tr class="clickable-row" data-invoice="${escapeHtml(inv.numero)}" title="${escapeHtml(tr.rowTitleDetail)}">
             <td class="cell-code">${escapeHtml(inv.numero)}</td>
             <td>${escapeHtml(getClientName(inv.clienteId))}</td>
             <td class="cell-secondary">${escapeHtml(inv.emision)}</td>
             <td class="cell-secondary">${escapeHtml(inv.vencimiento)}</td>
             <td class="num cell-amount">${formatCurrency(inv.monto)}</td>
-            <td><span class="badge ${getStatusBadgeClass(inv.estado)}">${escapeHtml(inv.estado)}</span></td>
+            <td><span class="badge ${getStatusBadgeClass(inv.estado)}">${escapeHtml(getStatusLabel(inv.estado))}</span></td>
           </tr>
         `).join("");
 
         appContent.innerHTML = `
-          <section class="kpi-grid" aria-label="Indicadores principales">
+          <section class="kpi-grid" aria-label="${escapeHtml(tr.nav.inicio)}">
             <div class="kpi-card">
-              <div class="kpi-label">Por cobrar</div>
+              <div class="kpi-label">${escapeHtml(tr.kpi.outstanding)}</div>
               <div class="kpi-value">${formatCurrency(kpis.porCobrar)}</div>
-              <div class="kpi-sub">Enviadas y vencidas</div>
+              <div class="kpi-sub">${escapeHtml(tr.kpi.outstandingSub)}</div>
             </div>
 
             <div class="kpi-card">
-              <div class="kpi-label">Vencido</div>
+              <div class="kpi-label">${escapeHtml(tr.kpi.overdue)}</div>
               <div class="kpi-value">${formatCurrency(kpis.vencido)}</div>
-              <div class="kpi-sub">Requiere seguimiento</div>
+              <div class="kpi-sub">${escapeHtml(tr.kpi.overdueSub)}</div>
             </div>
 
             <div class="kpi-card">
-              <div class="kpi-label">Cobrado este mes</div>
+              <div class="kpi-label">${escapeHtml(tr.kpi.collectedMonth)}</div>
               <div class="kpi-value">${formatCurrency(kpis.cobradoMes)}</div>
-              <div class="kpi-sub">Diciembre 2026</div>
+              <div class="kpi-sub">${escapeHtml(tr.kpi.collectedMonthSub)}</div>
             </div>
 
             <div class="kpi-card">
-              <div class="kpi-label">Facturas abiertas</div>
+              <div class="kpi-label">${escapeHtml(tr.kpi.openInvoices)}</div>
               <div class="kpi-value">${kpis.facturasAbiertas}</div>
-              <div class="kpi-sub">Pendientes de cierre</div>
+              <div class="kpi-sub">${escapeHtml(tr.kpi.openInvoicesSub)}</div>
             </div>
           </section>
 
           <section class="card">
             <div class="card-header">
-              <h2 class="card-title">Facturas recientes</h2>
-              <span class="card-meta">Últimos 8 documentos registrados</span>
+              <h2 class="card-title">${escapeHtml(tr.recentInvoices)}</h2>
+              <span class="card-meta">${escapeHtml(tr.recentInvoicesMeta)}</span>
             </div>
             <div class="table-responsive">
               <table>
                 <thead>
                   <tr>
-                    <th>Número</th>
-                    <th>Cliente</th>
-                    <th>Emisión</th>
-                    <th>Vencimiento</th>
-                    <th class="num">Monto</th>
-                    <th>Estado</th>
+                    <th>${escapeHtml(tr.cols.number)}</th>
+                    <th>${escapeHtml(tr.cols.customer)}</th>
+                    <th>${escapeHtml(tr.cols.issueDate)}</th>
+                    <th>${escapeHtml(tr.cols.dueDate)}</th>
+                    <th class="num">${escapeHtml(tr.cols.amount)}</th>
+                    <th>${escapeHtml(tr.cols.status)}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1364,7 +1689,6 @@
           </section>
         `;
 
-        // Evento de detalle al hacer clic en filas
         appContent.querySelectorAll("tr[data-invoice]").forEach((row) => {
           row.addEventListener("click", () => {
             showInvoiceDetail(row.getAttribute("data-invoice"));
@@ -1372,8 +1696,9 @@
         });
       }
 
-      // 2. VISTA FACTURAS
+      // 2. VISTA FACTURAS / INVOICES
       function renderFacturas() {
+        const tr = t();
         const statuses = ["Todas", "Borrador", "Enviada", "Pagada", "Vencida"];
 
         const filterButtonsHtml = statuses.map((st) => `
@@ -1381,7 +1706,7 @@
             type="button"
             class="filter-btn ${state.invoiceStatusFilter === st ? "active" : ""}"
             data-status="${st}"
-          >${st}</button>
+          >${escapeHtml(tr.status[st])}</button>
         `).join("");
 
         appContent.innerHTML = `
@@ -1394,13 +1719,13 @@
                     type="text"
                     id="invoiceSearchInput"
                     class="search-input"
-                    placeholder="Buscar por número o cliente..."
+                    placeholder="${escapeHtml(tr.searchPlaceholder)}"
                     value="${escapeHtml(state.invoiceSearch)}"
                     autocomplete="off"
                   />
                 </div>
 
-                <div class="filter-group" role="tablist" aria-label="Filtrar por estado">
+                <div class="filter-group" role="tablist" aria-label="${escapeHtml(tr.cols.status)}">
                   ${filterButtonsHtml}
                 </div>
               </div>
@@ -1410,7 +1735,7 @@
                   <line x1="12" y1="5" x2="12" y2="19"></line>
                   <line x1="5" y1="12" x2="19" y2="12"></line>
                 </svg>
-                <span>Nueva factura</span>
+                <span>${escapeHtml(tr.newInvoice)}</span>
               </button>
             </div>
 
@@ -1418,13 +1743,13 @@
               <table>
                 <thead>
                   <tr>
-                    <th>Número</th>
-                    <th>Cliente</th>
-                    <th>Concepto</th>
-                    <th>Emisión</th>
-                    <th>Vencimiento</th>
-                    <th class="num">Monto</th>
-                    <th>Estado</th>
+                    <th>${escapeHtml(tr.cols.number)}</th>
+                    <th>${escapeHtml(tr.cols.customer)}</th>
+                    <th>${escapeHtml(tr.cols.concept)}</th>
+                    <th>${escapeHtml(tr.cols.issueDate)}</th>
+                    <th>${escapeHtml(tr.cols.dueDate)}</th>
+                    <th class="num">${escapeHtml(tr.cols.amount)}</th>
+                    <th>${escapeHtml(tr.cols.status)}</th>
                   </tr>
                 </thead>
                 <tbody id="invoicesTableBody"></tbody>
@@ -1462,6 +1787,7 @@
         const footer = document.getElementById("invoicesTableFooter");
         if (!tbody || !footer) return;
 
+        const tr = t();
         const query = state.invoiceSearch.trim().toLowerCase();
         const statusFilter = state.invoiceStatusFilter;
 
@@ -1471,9 +1797,13 @@
 
           if (!query) return true;
           const clientName = getClientName(inv.clienteId).toLowerCase();
+          const conceptEs = inv.conceptEs.toLowerCase();
+          const conceptEn = inv.conceptEn.toLowerCase();
           return (
             inv.numero.toLowerCase().includes(query) ||
-            clientName.includes(query)
+            clientName.includes(query) ||
+            conceptEs.includes(query) ||
+            conceptEn.includes(query)
           );
         });
 
@@ -1481,31 +1811,31 @@
           tbody.innerHTML = `
             <tr>
               <td colspan="7" class="empty-state">
-                No se encontraron facturas con los criterios seleccionados.
+                ${escapeHtml(tr.emptyInvoices)}
               </td>
             </tr>
           `;
-          footer.innerHTML = `<span>0 facturas mostradas</span><span>Total: <strong class="table-footer-total">$ 0,00</strong></span>`;
+          footer.innerHTML = `<span>${escapeHtml(tr.showingZero)}</span><span>${escapeHtml(tr.totalLabel)} <strong class="table-footer-total">$ 0,00</strong></span>`;
           return;
         }
 
         const totalFiltered = filtered.reduce((acc, inv) => acc + inv.monto, 0);
 
         tbody.innerHTML = filtered.map((inv) => `
-          <tr class="clickable-row" data-invoice="${escapeHtml(inv.numero)}" title="Clic para ver detalle">
+          <tr class="clickable-row" data-invoice="${escapeHtml(inv.numero)}" title="${escapeHtml(tr.rowTitleDetail)}">
             <td class="cell-code">${escapeHtml(inv.numero)}</td>
             <td>${escapeHtml(getClientName(inv.clienteId))}</td>
-            <td class="cell-secondary">${escapeHtml(inv.concepto)}</td>
+            <td class="cell-secondary">${escapeHtml(getInvoiceConcept(inv))}</td>
             <td class="cell-secondary">${escapeHtml(inv.emision)}</td>
             <td class="cell-secondary">${escapeHtml(inv.vencimiento)}</td>
             <td class="num cell-amount">${formatCurrency(inv.monto)}</td>
-            <td><span class="badge ${getStatusBadgeClass(inv.estado)}">${escapeHtml(inv.estado)}</span></td>
+            <td><span class="badge ${getStatusBadgeClass(inv.estado)}">${escapeHtml(getStatusLabel(inv.estado))}</span></td>
           </tr>
         `).join("");
 
         footer.innerHTML = `
-          <span>Mostrando ${filtered.length} de ${FACTURAS.length} facturas</span>
-          <span>Total listado: <strong class="table-footer-total">${formatCurrency(totalFiltered)}</strong></span>
+          <span>${escapeHtml(tr.showingCount(filtered.length, FACTURAS.length))}</span>
+          <span>${escapeHtml(tr.listedTotal)} <strong class="table-footer-total">${formatCurrency(totalFiltered)}</strong></span>
         `;
 
         tbody.querySelectorAll("tr[data-invoice]").forEach((row) => {
@@ -1515,8 +1845,9 @@
         });
       }
 
-      // 3. VISTA CLIENTES
+      // 3. VISTA CLIENTES / CUSTOMERS
       function renderClientes() {
+        const tr = t();
         let totalPendienteGeneral = 0;
 
         const rowsHtml = CLIENTES.map((client) => {
@@ -1536,17 +1867,17 @@
         appContent.innerHTML = `
           <section class="card">
             <div class="card-header">
-              <h2 class="card-title">Directorio de clientes</h2>
-              <span class="card-meta">${CLIENTES.length} clientes activos</span>
+              <h2 class="card-title">${escapeHtml(tr.customersTitle)}</h2>
+              <span class="card-meta">${escapeHtml(tr.customersMeta(CLIENTES.length))}</span>
             </div>
             <div class="table-responsive">
               <table>
                 <thead>
                   <tr>
-                    <th>Cliente</th>
-                    <th>Teléfono</th>
-                    <th class="num">Facturas emitidas</th>
-                    <th class="num">Saldo pendiente</th>
+                    <th>${escapeHtml(tr.cols.customer)}</th>
+                    <th>${escapeHtml(tr.cols.phone)}</th>
+                    <th class="num">${escapeHtml(tr.cols.issuedCount)}</th>
+                    <th class="num">${escapeHtml(tr.cols.pendingBalance)}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1555,23 +1886,24 @@
               </table>
             </div>
             <div class="table-footer">
-              <span>Cartera activa de Taller Norte</span>
-              <span>Saldo pendiente total: <strong class="table-footer-total">${formatCurrency(totalPendienteGeneral)}</strong></span>
+              <span>${escapeHtml(tr.customersFooterLeft)}</span>
+              <span>${escapeHtml(tr.customersFooterRight)} <strong class="table-footer-total">${formatCurrency(totalPendienteGeneral)}</strong></span>
             </div>
           </section>
         `;
       }
 
-      // 4. VISTA COBROS
+      // 4. VISTA COBROS / PAYMENTS
       function renderCobros() {
+        const tr = t();
         const totalCobrado = COBROS.reduce((acc, c) => acc + c.monto, 0);
 
         const rowsHtml = COBROS.map((cobro) => `
-          <tr class="clickable-row" data-invoice="${escapeHtml(cobro.factura)}" title="Clic para ver factura asociada">
+          <tr class="clickable-row" data-invoice="${escapeHtml(cobro.factura)}" title="${escapeHtml(tr.rowTitlePayment)}">
             <td class="cell-secondary">${escapeHtml(cobro.fecha)}</td>
             <td class="cell-code">${escapeHtml(cobro.factura)}</td>
             <td>${escapeHtml(getClientName(cobro.clienteId))}</td>
-            <td><span class="method-tag">${escapeHtml(cobro.medio)}</span></td>
+            <td><span class="method-tag">${escapeHtml(getMethodLabel(cobro.medio))}</span></td>
             <td class="num cell-amount">${formatCurrency(cobro.monto)}</td>
           </tr>
         `).join("");
@@ -1579,18 +1911,18 @@
         appContent.innerHTML = `
           <section class="card">
             <div class="card-header">
-              <h2 class="card-title">Pagos recibidos</h2>
-              <span class="card-meta">Historial de ingresos 2026</span>
+              <h2 class="card-title">${escapeHtml(tr.paymentsTitle)}</h2>
+              <span class="card-meta">${escapeHtml(tr.paymentsMeta)}</span>
             </div>
             <div class="table-responsive">
               <table>
                 <thead>
                   <tr>
-                    <th>Fecha</th>
-                    <th>Factura</th>
-                    <th>Cliente</th>
-                    <th>Medio</th>
-                    <th class="num">Monto</th>
+                    <th>${escapeHtml(tr.cols.date)}</th>
+                    <th>${escapeHtml(tr.cols.invoice)}</th>
+                    <th>${escapeHtml(tr.cols.customer)}</th>
+                    <th>${escapeHtml(tr.cols.method)}</th>
+                    <th class="num">${escapeHtml(tr.cols.amount)}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1599,8 +1931,8 @@
               </table>
             </div>
             <div class="table-footer">
-              <span>${COBROS.length} cobros registrados</span>
-              <span>Total recaudado: <strong class="table-footer-total">${formatCurrency(totalCobrado)}</strong></span>
+              <span>${escapeHtml(tr.paymentsFooterLeft(COBROS.length))}</span>
+              <span>${escapeHtml(tr.paymentsFooterRight)} <strong class="table-footer-total">${formatCurrency(totalCobrado)}</strong></span>
             </div>
           </section>
         `;
@@ -1615,13 +1947,6 @@
       /* ========================================================================
          NAVEGACIÓN SPA SIN RECARGAR
          ======================================================================== */
-      const VIEW_TITLES = {
-        inicio: "Inicio",
-        facturas: "Facturas",
-        clientes: "Clientes",
-        cobros: "Cobros"
-      };
-
       const sidebar = document.getElementById("sidebar");
       const sidebarOverlay = document.getElementById("sidebarOverlay");
       const mobileMenuBtn = document.getElementById("mobileMenuBtn");
@@ -1639,9 +1964,10 @@
       sidebarOverlay.addEventListener("click", closeMobileMenu);
 
       function navigateTo(viewName) {
-        if (!VIEW_TITLES[viewName]) return;
+        const tr = t();
+        if (!tr.nav[viewName]) return;
         state.currentView = viewName;
-        pageTitle.textContent = VIEW_TITLES[viewName];
+        pageTitle.textContent = tr.nav[viewName];
 
         document.querySelectorAll(".nav-item").forEach((btn) => {
           btn.classList.toggle("active", btn.getAttribute("data-view") === viewName);
@@ -1662,6 +1988,65 @@
       });
 
       /* ========================================================================
+         CONTROL DE IDIOMA (ES | EN)
+         ======================================================================== */
+      function setLanguage(lang) {
+        if (lang !== "es" && lang !== "en") return;
+        state.lang = lang;
+        document.documentElement.lang = lang;
+
+        const tr = t();
+        document.title = tr.docTitle;
+
+        // Actualizar botones activos ES | EN en login y topbar
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+        });
+
+        // Subtítulos de marca ("Cobros" / "Billing")
+        document.querySelectorAll("[data-i18n='brandSubtitle']").forEach((el) => {
+          el.textContent = tr.brandSubtitle;
+        });
+
+        // Textos de Login
+        document.getElementById("loginHeading").textContent = tr.loginHeading;
+        document.getElementById("loginUserLabel").textContent = tr.userLabel;
+        document.getElementById("loginPassLabel").textContent = tr.passLabel;
+        document.getElementById("loginError").textContent = tr.loginError;
+        document.getElementById("loginSubmitBtn").textContent = tr.loginSubmit;
+        document.getElementById("demoHintBox").textContent = tr.demoHint;
+
+        // Textos de Sidebar y Topbar
+        document.getElementById("navInicioLabel").textContent = tr.nav.inicio;
+        document.getElementById("navFacturasLabel").textContent = tr.nav.facturas;
+        document.getElementById("navClientesLabel").textContent = tr.nav.clientes;
+        document.getElementById("navCobrosLabel").textContent = tr.nav.cobros;
+        document.getElementById("sidebarFooter").textContent = tr.fiscalYear;
+        document.getElementById("userRoleLabel").textContent = tr.userRole;
+        document.getElementById("logoutBtn").textContent = tr.logout;
+
+        // Re-renderizar vista activa si está dentro del panel
+        if (state.isAuthenticated) {
+          navigateTo(state.currentView);
+        }
+
+        // Re-renderizar modal si estaba abierto
+        if (state.activeModal && modalBackdrop.classList.contains("open")) {
+          if (state.activeModal.type === "demo") {
+            showDemoNotice();
+          } else if (state.activeModal.type === "invoice") {
+            showInvoiceDetail(state.activeModal.numero);
+          }
+        }
+      }
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setLanguage(btn.getAttribute("data-lang"));
+        });
+      });
+
+      /* ========================================================================
          CONTROL DE ACCESO (LOGIN / LOGOUT SIN PERSISTENCIA)
          ======================================================================== */
       const loginScreen = document.getElementById("loginScreen");
@@ -1673,6 +2058,7 @@
       const logoutBtn = document.getElementById("logoutBtn");
 
       function showLoginScreen() {
+        state.isAuthenticated = false;
         closeModal();
         closeMobileMenu();
         loginForm.reset();
@@ -1683,6 +2069,7 @@
       }
 
       function enterPanel() {
+        state.isAuthenticated = true;
         loginError.hidden = true;
         loginScreen.hidden = true;
         appShell.hidden = false;
@@ -1699,6 +2086,7 @@
         if (userVal === "DEMO" && passVal === "DEMO") {
           enterPanel();
         } else {
+          loginError.textContent = t().loginError;
           loginError.hidden = false;
         }
       });
@@ -1713,7 +2101,8 @@
 
       logoutBtn.addEventListener("click", showLoginScreen);
 
-      // Estado inicial al abrir o recargar: mostrar siempre el login
+      // Estado inicial al abrir o recargar: español y pantalla de login
+      setLanguage("es");
       loginUser.focus();
     })();
   </script>
